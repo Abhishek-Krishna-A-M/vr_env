@@ -1,0 +1,839 @@
+// This file is generated. Do not modify by hand.
+// XML documentation file not found. To check if public methods have XML comments,
+// make sure the XML doc file is present and located next to the scraped dll
+namespace Unity.XR.CoreUtils
+{
+    public readonly struct ARTrackablesParentTransformChangedEventArgs : System.IEquatable<ARTrackablesParentTransformChangedEventArgs>
+    {
+        public XROrigin Origin { get; }
+        public UnityEngine.Transform TrackablesParent { get; }
+        public ARTrackablesParentTransformChangedEventArgs(XROrigin origin, UnityEngine.Transform trackablesParent) {}
+        public override bool Equals(object obj);
+        public bool Equals(ARTrackablesParentTransformChangedEventArgs other);
+        public override int GetHashCode();
+        public static bool operator ==(ARTrackablesParentTransformChangedEventArgs lhs, ARTrackablesParentTransformChangedEventArgs rhs);
+        public static bool operator !=(ARTrackablesParentTransformChangedEventArgs lhs, ARTrackablesParentTransformChangedEventArgs rhs);
+    }
+
+    public static class AwaitableUtils<T>
+    {
+        public static UnityEngine.Awaitable<T> FromResult(T result);
+    }
+
+    public class BoolUnityEvent : UnityEngine.Events.UnityEvent<bool>
+    {
+        public BoolUnityEvent() {}
+    }
+
+    public static class BoundsExtensions
+    {
+        public static bool ContainsCompletely(this UnityEngine.Bounds outerBounds, UnityEngine.Bounds innerBounds);
+    }
+
+    public static class BoundsUtils
+    {
+        public static UnityEngine.Bounds GetBounds<T>(System.Collections.Generic.List<T> colliders) where T : UnityEngine.Collider;
+        public static UnityEngine.Bounds GetBounds(System.Collections.Generic.List<UnityEngine.GameObject> gameObjects);
+        public static UnityEngine.Bounds GetBounds(System.Collections.Generic.List<UnityEngine.Renderer> renderers);
+        public static UnityEngine.Bounds GetBounds(System.Collections.Generic.List<UnityEngine.Vector3> points);
+        public static UnityEngine.Bounds GetBounds(UnityEngine.Transform transform);
+        public static UnityEngine.Bounds GetBounds(UnityEngine.Transform[] transforms);
+    }
+
+    public class CachedComponentFilter<TFilterType, TRootType> : System.IDisposable where TFilterType : class where TRootType : UnityEngine.Component
+    {
+        public CachedComponentFilter(TFilterType[] componentList, bool includeDisabled = true) {}
+        public CachedComponentFilter(TRootType componentRoot, CachedSearchType cachedSearchType = CachedSearchType.Children|CachedSearchType.Self, bool includeDisabled = true) {}
+        public void Dispose();
+        protected virtual void Dispose(bool disposing);
+        public TChildType[] GetMatchingComponents<TChildType>() where TChildType : class, TFilterType;
+        public void StoreMatchingComponents<TChildType>(System.Collections.Generic.List<TChildType> outputList) where TChildType : class, TFilterType;
+    }
+
+    [System.Flags] public enum CachedSearchType
+    {
+        Children = 1 << 0,
+        Self = 1 << 1,
+        Parents = 1 << 2,
+    }
+
+    public static class CameraExtensions
+    {
+        public static float GetHorizontalFieldOfView(this UnityEngine.Camera camera);
+        public static float GetVerticalFieldOfView(this UnityEngine.Camera camera, float aspectNeutralFieldOfView);
+        public static float GetVerticalOrthographicSize(this UnityEngine.Camera camera, float size);
+    }
+
+    public static class CollectionExtensions
+    {
+        public static string Stringify<T>(this System.Collections.Generic.ICollection<T> collection);
+    }
+
+    public static class CollectionPool<TCollection, TValue> where TCollection : System.Collections.Generic.ICollection<TValue>, new()
+    {
+        public static TCollection GetCollection();
+        public static void RecycleCollection(TCollection collection);
+    }
+
+    public class ColorUnityEvent : UnityEngine.Events.UnityEvent<UnityEngine.Color>
+    {
+        public ColorUnityEvent() {}
+    }
+
+    public static class ComponentUtils
+    {
+        public static T GetOrAddIf<T>(UnityEngine.GameObject gameObject, bool add) where T : UnityEngine.Component;
+    }
+
+    public static class ComponentUtils<T>
+    {
+        public static T GetComponent(UnityEngine.GameObject gameObject);
+        public static T GetComponentInChildren(UnityEngine.GameObject gameObject);
+    }
+
+    public static class DebugDraw
+    {
+        public static void Polygon(System.Collections.Generic.List<UnityEngine.Vector3> vertices, UnityEngine.Color color, float duration = 10f);
+        public static void Polygon(UnityEngine.Vector3[] vertices, UnityEngine.Color color, float duration = 10f);
+    }
+
+    public static class DictionaryExtensions
+    {
+        public static System.Collections.Generic.KeyValuePair<TKey, TValue> First<TKey, TValue>(this System.Collections.Generic.Dictionary<TKey, TValue> dictionary);
+    }
+
+    public static class EnumValues<T>
+    {
+        public static readonly T[] Values;
+    }
+
+    public class FloatUnityEvent : UnityEngine.Events.UnityEvent<float>
+    {
+        public FloatUnityEvent() {}
+    }
+
+    public static class GameObjectExtensions
+    {
+        public static void AddToHideFlagsRecursively(this UnityEngine.GameObject gameObject, UnityEngine.HideFlags hideFlags);
+        public static void SetHideFlagsRecursively(this UnityEngine.GameObject gameObject, UnityEngine.HideFlags hideFlags);
+        public static void SetLayerAndAddToHideFlagsRecursively(this UnityEngine.GameObject gameObject, int layer, UnityEngine.HideFlags hideFlags);
+        public static void SetLayerAndHideFlagsRecursively(this UnityEngine.GameObject gameObject, int layer, UnityEngine.HideFlags hideFlags);
+        public static void SetLayerRecursively(this UnityEngine.GameObject gameObject, int layer);
+        public static void SetRunInEditModeRecursively(this UnityEngine.GameObject gameObject, bool enabled);
+    }
+
+    public static class GameObjectUtils
+    {
+        public static event System.Action<UnityEngine.GameObject> GameObjectInstantiated;
+        public static UnityEngine.GameObject ClonePrefabWithHideFlags(UnityEngine.GameObject prefab, UnityEngine.Transform parent = default(UnityEngine.Transform));
+        public static UnityEngine.GameObject CloneWithHideFlags(UnityEngine.GameObject original, UnityEngine.Transform parent = default(UnityEngine.Transform));
+        public static UnityEngine.GameObject Create();
+        public static UnityEngine.GameObject Create(string name);
+        public static T ExhaustiveComponentSearch<T>(UnityEngine.GameObject desiredSource) where T : UnityEngine.Component;
+        public static T ExhaustiveTaggedComponentSearch<T>(UnityEngine.GameObject desiredSource, string tag) where T : UnityEngine.Component;
+        public static void GetChildGameObjects(this UnityEngine.GameObject go, System.Collections.Generic.List<UnityEngine.GameObject> childGameObjects);
+        public static T GetComponentInActiveScene<T>() where T : UnityEngine.Component;
+        public static T GetComponentInScene<T>(UnityEngine.SceneManagement.Scene scene) where T : UnityEngine.Component;
+        public static void GetComponentsInActiveScene<T>(System.Collections.Generic.List<T> components, bool includeInactive = false) where T : UnityEngine.Component;
+        public static void GetComponentsInAllScenes<T>(System.Collections.Generic.List<T> components, bool includeInactive = false) where T : UnityEngine.Component;
+        public static void GetComponentsInScene<T>(UnityEngine.SceneManagement.Scene scene, System.Collections.Generic.List<T> components, bool includeInactive = false) where T : UnityEngine.Component;
+        public static UnityEngine.GameObject GetNamedChild(this UnityEngine.GameObject go, string name);
+        public static UnityEngine.GameObject Instantiate(UnityEngine.GameObject original, UnityEngine.Transform parent = default(UnityEngine.Transform), bool worldPositionStays = true);
+        public static UnityEngine.GameObject Instantiate(UnityEngine.GameObject original, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation);
+        public static UnityEngine.GameObject Instantiate(UnityEngine.GameObject original, UnityEngine.Transform parent, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation);
+    }
+
+    public static class GeometryUtils
+    {
+        public static UnityEngine.Vector3 ClosestPointOnLineSegment(UnityEngine.Vector3 point, UnityEngine.Vector3 a, UnityEngine.Vector3 b);
+        public static bool ClosestPointsOnTwoLineSegments(UnityEngine.Vector3 a, UnityEngine.Vector3 aLineVector, UnityEngine.Vector3 b, UnityEngine.Vector3 bLineVector, out UnityEngine.Vector3 resultA, out UnityEngine.Vector3 resultB, double parallelTest = 4.94065645841247E-324d);
+        public static void ClosestPolygonApproach(System.Collections.Generic.List<UnityEngine.Vector3> verticesA, System.Collections.Generic.List<UnityEngine.Vector3> verticesB, out UnityEngine.Vector3 pointA, out UnityEngine.Vector3 pointB, float parallelTest = 0f);
+        public static bool ClosestTimesOnTwoLines(UnityEngine.Vector3 positionA, UnityEngine.Vector3 velocityA, UnityEngine.Vector3 positionB, UnityEngine.Vector3 velocityB, out float s, out float t, double parallelTest = 4.94065645841247E-324d);
+        public static bool ClosestTimesOnTwoLinesXZ(UnityEngine.Vector3 positionA, UnityEngine.Vector3 velocityA, UnityEngine.Vector3 positionB, UnityEngine.Vector3 velocityB, out float s, out float t, double parallelTest = 4.94065645841247E-324d);
+        public static bool ConvexHull2D(System.Collections.Generic.List<UnityEngine.Vector3> points, System.Collections.Generic.List<UnityEngine.Vector3> hull);
+        public static float ConvexPolygonArea(System.Collections.Generic.List<UnityEngine.Vector3> vertices);
+        public static bool FindClosestEdge(System.Collections.Generic.List<UnityEngine.Vector3> vertices, UnityEngine.Vector3 point, out UnityEngine.Vector3 vertexA, out UnityEngine.Vector3 vertexB);
+        public static UnityEngine.Vector2 OrientedMinimumBoundingBox2D(System.Collections.Generic.List<UnityEngine.Vector3> convexHull, UnityEngine.Vector3[] boundingBox);
+        public static bool PointInPolygon(UnityEngine.Vector3 testPoint, System.Collections.Generic.List<UnityEngine.Vector3> vertices);
+        public static bool PointInPolygon3D(UnityEngine.Vector3 testPoint, System.Collections.Generic.List<UnityEngine.Vector3> vertices);
+        public static bool PointOnLineSegmentXZ(UnityEngine.Vector3 testPoint, UnityEngine.Vector3 lineStart, UnityEngine.Vector3 lineEnd, float epsilon = 1.401298E-45f);
+        public static UnityEngine.Vector3 PointOnOppositeSideOfPolygon(System.Collections.Generic.List<UnityEngine.Vector3> vertices, UnityEngine.Vector3 point);
+        public static bool PointOnPolygonBoundsXZ(UnityEngine.Vector3 testPoint, System.Collections.Generic.List<UnityEngine.Vector3> vertices, float epsilon = 1.401298E-45f);
+        public static UnityEngine.Vector3 PolygonCentroid2D(System.Collections.Generic.List<UnityEngine.Vector3> vertices);
+        public static bool PolygonInPolygon(System.Collections.Generic.List<UnityEngine.Vector3> polygonA, System.Collections.Generic.List<UnityEngine.Vector3> polygonB);
+        public static bool PolygonsWithinRange(System.Collections.Generic.List<UnityEngine.Vector3> polygonA, System.Collections.Generic.List<UnityEngine.Vector3> polygonB, float maxDistance);
+        public static bool PolygonsWithinSqRange(System.Collections.Generic.List<UnityEngine.Vector3> polygonA, System.Collections.Generic.List<UnityEngine.Vector3> polygonB, float maxSqDistance);
+        public static UnityEngine.Pose PolygonUVPoseFromPlanePose(UnityEngine.Pose pose);
+        public static UnityEngine.Vector2 PolygonVertexToUV(UnityEngine.Vector3 vertexPos, UnityEngine.Pose planePose, UnityEngine.Pose uvPose);
+        public static UnityEngine.Vector3 ProjectPointOnPlane(UnityEngine.Vector3 planeNormal, UnityEngine.Vector3 planePoint, UnityEngine.Vector3 point);
+        public static UnityEngine.Quaternion RotationForBox(UnityEngine.Vector3[] vertices);
+        public static void TriangulatePolygon(System.Collections.Generic.List<int> indices, int vertCount, bool reverse = false);
+    }
+
+    public static class GuidExtensions
+    {
+        public static void Decompose(this System.Guid guid, out ulong low, out ulong high);
+    }
+
+    public static class GuidUtil
+    {
+        public static System.Guid Compose(ulong low, ulong high);
+    }
+
+    public static class HashSetExtensions
+    {
+        public static void ExceptWithNonAlloc<T>(this System.Collections.Generic.HashSet<T> self, System.Collections.Generic.HashSet<T> other);
+        public static T First<T>(this System.Collections.Generic.HashSet<T> set);
+    }
+
+    public interface IComponentHost<THostType> where THostType : class
+    {
+        public THostType[] HostedComponents { get; }
+    }
+
+    public class IntUnityEvent : UnityEngine.Events.UnityEvent<int>
+    {
+        public IntUnityEvent() {}
+    }
+
+    public static class LayerMaskExtensions
+    {
+        public static bool Contains(this UnityEngine.LayerMask mask, int layer);
+        public static int GetFirstLayerIndex(this UnityEngine.LayerMask layerMask);
+    }
+
+    public static class ListExtensions
+    {
+        public static void EnsureCapacity<T>(this System.Collections.Generic.List<T> list, int capacity);
+        public static System.Collections.Generic.List<T> Fill<T>(this System.Collections.Generic.List<T> list, int count) where T : new();
+        public static void SwapAtIndices<T>(this System.Collections.Generic.List<T> list, int first, int second);
+    }
+
+    public static class MaterialUtils
+    {
+        public static void AddMaterial(this UnityEngine.Renderer renderer, UnityEngine.Material material);
+        public static UnityEngine.Material[] CloneMaterials(UnityEngine.Renderer renderer);
+        public static UnityEngine.Material GetMaterialClone(UnityEngine.Renderer renderer);
+        public static UnityEngine.Material GetMaterialClone(UnityEngine.UI.Graphic graphic);
+        public static UnityEngine.Color HexToColor(string hex);
+        public static UnityEngine.Color HueShift(UnityEngine.Color color, float shift);
+    }
+
+    public static class MathUtility
+    {
+        public static bool Approximately(float a, float b);
+        public static bool ApproximatelyZero(float a);
+        public static double Clamp(double input, double min, double max);
+        public static int FirstActiveFlagIndex(int value);
+        public static bool IsAxisAligned(this UnityEngine.Vector3 v);
+        public static bool IsPositivePowerOfTwo(int value);
+        public static bool IsUndefined(this float value);
+        public static double ShortestAngleDistance(double start, double end, double halfMax, double max);
+        public static float ShortestAngleDistance(float start, float end, float halfMax, float max);
+    }
+
+    public static class MonoBehaviourExtensions
+    {
+        public static void StartRunInEditMode(this UnityEngine.MonoBehaviour behaviour);
+        public static void StopRunInEditMode(this UnityEngine.MonoBehaviour behaviour);
+    }
+
+    public static class NativeArrayUtils
+    {
+        public static void EnsureCapacity<T>(ref Unity.Collections.NativeArray<T> array, int capacity, Unity.Collections.Allocator allocator, Unity.Collections.NativeArrayOptions options = Unity.Collections.NativeArrayOptions.ClearMemory) where T : struct, new();
+    }
+
+    public class ObjectPool<T> where T : class, new()
+    {
+        protected readonly System.Collections.Generic.Queue<T> PooledQueue = new();
+        public ObjectPool() {}
+        protected virtual void ClearInstance(T instance);
+        public virtual T Get();
+        public void Recycle(T instance);
+    }
+
+    [UnityEngine.AddComponentMenu(@"")] [UnityEngine.ExecuteInEditMode] [UnityEngine.HelpURL(@"https://docs.unity3d.com/Packages/com.unity.xr.core-utils@2.0/api/Unity.XR.CoreUtils.OnDestroyNotifier.html")] public class OnDestroyNotifier : UnityEngine.MonoBehaviour
+    {
+        public System.Action<OnDestroyNotifier> Destroyed { set; }
+        public OnDestroyNotifier() {}
+    }
+
+    public static class PoseExtensions
+    {
+        public static UnityEngine.Vector3 ApplyInverseOffsetTo(this UnityEngine.Pose pose, UnityEngine.Vector3 position);
+        public static UnityEngine.Pose ApplyOffsetTo(this UnityEngine.Pose pose, UnityEngine.Pose otherPose);
+        public static UnityEngine.Vector3 ApplyOffsetTo(this UnityEngine.Pose pose, UnityEngine.Vector3 position);
+    }
+
+    public static class QuaternionExtensions
+    {
+        public static UnityEngine.Quaternion ConstrainYaw(this UnityEngine.Quaternion rotation);
+        public static UnityEngine.Quaternion ConstrainYawNormalized(this UnityEngine.Quaternion rotation);
+        public static UnityEngine.Quaternion ConstrainYawPitchNormalized(this UnityEngine.Quaternion rotation);
+    }
+
+    public class QuaternionUnityEvent : UnityEngine.Events.UnityEvent<UnityEngine.Quaternion>
+    {
+        public QuaternionUnityEvent() {}
+    }
+
+    public class ReadOnlyAttribute : UnityEngine.PropertyAttribute
+    {
+        public ReadOnlyAttribute() {}
+    }
+
+    public static class ReflectionUtils
+    {
+        public static System.Type FindType(System.Func<System.Type, bool> predicate);
+        public static System.Type FindTypeByFullName(string fullName);
+        public static System.Type FindTypeInAssemblyByFullName(string assemblyName, string typeName);
+        public static void FindTypesBatch(System.Collections.Generic.List<System.Func<System.Type, bool>> predicates, System.Collections.Generic.List<System.Type> resultList);
+        public static void FindTypesByFullNameBatch(System.Collections.Generic.List<string> typeNames, System.Collections.Generic.List<System.Type> resultList);
+        public static void ForEachAssembly(System.Action<System.Reflection.Assembly> callback);
+        public static void ForEachType(System.Action<System.Type> callback);
+        public static string NicifyVariableName(string name);
+        public static void PreWarmTypeCache();
+    }
+
+    public abstract class ScriptableSettings<T> : Unity.XR.CoreUtils.ScriptableSettingsBase<T> where T : UnityEngine.ScriptableObject
+    {
+        public static T Instance { get; }
+        protected ScriptableSettings() {}
+    }
+
+    public abstract class ScriptableSettingsBase : UnityEngine.ScriptableObject
+    {
+        protected const string PathExceptionMessage = @"Exception caught trying to create path.";
+        protected ScriptableSettingsBase() {}
+        public static ScriptableSettingsBase GetInstanceByType(System.Type settingsType);
+        protected virtual void OnLoaded();
+    }
+
+    public abstract class ScriptableSettingsBase<T> : ScriptableSettingsBase where T : UnityEngine.ScriptableObject
+    {
+        protected static T BaseInstance;
+        protected static readonly bool HasCustomPath;
+        protected ScriptableSettingsBase() {}
+        protected static string GetFilePath();
+        protected static void Save(string savePathFormat);
+    }
+
+    [System.AttributeUsage(System.AttributeTargets.Class)] public class ScriptableSettingsPathAttribute : System.Attribute
+    {
+        public string Path { get; }
+        public ScriptableSettingsPathAttribute(string path = @"") {}
+    }
+
+    public struct SerializableGuid : System.IEquatable<SerializableGuid>
+    {
+        public static SerializableGuid Empty { get; }
+        public System.Guid Guid { get; }
+        public SerializableGuid(ulong guidLow, ulong guidHigh) {}
+        public override bool Equals(object obj);
+        public bool Equals(SerializableGuid other);
+        public override int GetHashCode();
+        public static bool operator ==(SerializableGuid lhs, SerializableGuid rhs);
+        public static bool operator !=(SerializableGuid lhs, SerializableGuid rhs);
+        public override string ToString();
+        public string ToString(string format);
+        public string ToString(string format, System.IFormatProvider provider);
+    }
+
+    public static class SerializableGuidUtil
+    {
+        public static SerializableGuid Create(System.Guid guid);
+    }
+
+    public static class StopwatchExtensions
+    {
+        public static void Restart(this System.Diagnostics.Stopwatch stopwatch);
+    }
+
+    public static class StringExtensions
+    {
+        public static string FirstToUpper(this string str);
+        public static string InsertSpacesBetweenWords(this string str);
+    }
+
+    public class StringUnityEvent : UnityEngine.Events.UnityEvent<string>
+    {
+        public StringUnityEvent() {}
+    }
+
+    public static class TextureUtils
+    {
+        public static void RenderTextureToTexture2D(UnityEngine.RenderTexture renderTexture, UnityEngine.Texture2D texture);
+    }
+
+    public static class TransformExtensions
+    {
+        public static UnityEngine.Pose GetLocalPose(this UnityEngine.Transform transform);
+        public static UnityEngine.Pose GetWorldPose(this UnityEngine.Transform transform);
+        public static UnityEngine.Pose InverseTransformPose(this UnityEngine.Transform transform, UnityEngine.Pose pose);
+        public static UnityEngine.Ray InverseTransformRay(this UnityEngine.Transform transform, UnityEngine.Ray ray);
+        public static void SetLocalPose(this UnityEngine.Transform transform, UnityEngine.Pose pose);
+        public static void SetWorldPose(this UnityEngine.Transform transform, UnityEngine.Pose pose);
+        public static UnityEngine.Pose TransformPose(this UnityEngine.Transform transform, UnityEngine.Pose pose);
+    }
+
+    public static class TypeExtensions
+    {
+        public static void GetAssignableTypes(this System.Type type, System.Collections.Generic.List<System.Type> list, System.Func<System.Type, bool> predicate = default(System.Func<System.Type, bool>));
+        public static TAttribute GetAttribute<TAttribute>(this System.Type type, bool inherit = false) where TAttribute : System.Attribute;
+        public static void GetExtensionsOfClass(this System.Type type, System.Collections.Generic.List<System.Type> list);
+        public static System.Reflection.FieldInfo GetFieldInTypeOrBaseType(this System.Type type, string fieldName);
+        public static System.Reflection.FieldInfo GetFieldRecursively(this System.Type type, string name, System.Reflection.BindingFlags bindingAttr);
+        public static void GetFieldsRecursively(this System.Type type, System.Collections.Generic.List<System.Reflection.FieldInfo> fields, System.Reflection.BindingFlags bindingAttr = System.Reflection.BindingFlags.DeclaredOnly|System.Reflection.BindingFlags.Default|System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public);
+        public static string GetFullNameWithGenericArguments(this System.Type type);
+        public static void GetGenericInterfaces(this System.Type type, System.Type genericInterface, System.Collections.Generic.List<System.Type> interfaces);
+        public static void GetImplementationsOfInterface(this System.Type type, System.Collections.Generic.List<System.Type> list);
+        public static void GetInterfaceFieldsFromClasses(this System.Collections.Generic.IEnumerable<System.Type> classes, System.Collections.Generic.List<System.Reflection.FieldInfo> fields, System.Collections.Generic.List<System.Type> interfaceTypes, System.Reflection.BindingFlags bindingAttr);
+        public static System.Reflection.MethodInfo GetMethodRecursively(this System.Type type, string name, System.Reflection.BindingFlags bindingAttr);
+        public static string GetNameWithFullGenericArguments(this System.Type type);
+        public static string GetNameWithGenericArguments(this System.Type type);
+        public static void GetPropertiesRecursively(this System.Type type, System.Collections.Generic.List<System.Reflection.PropertyInfo> fields, System.Reflection.BindingFlags bindingAttr = System.Reflection.BindingFlags.DeclaredOnly|System.Reflection.BindingFlags.Default|System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public);
+        public static System.Reflection.PropertyInfo GetPropertyRecursively(this System.Type type, string name, System.Reflection.BindingFlags bindingAttr);
+        public static bool IsAssignableFromOrSubclassOf(this System.Type checkType, System.Type baseType);
+        public static void IsDefinedGetInheritedTypes<TAttribute>(this System.Type type, System.Collections.Generic.List<System.Type> types) where TAttribute : System.Attribute;
+    }
+
+    public class UndoBlock : System.IDisposable
+    {
+        public UndoBlock(string undoLabel, bool testMode = false) {}
+        public T AddComponent<T>(UnityEngine.GameObject gameObject) where T : UnityEngine.Component;
+        public void Dispose();
+        protected virtual void Dispose(bool disposing);
+        public void RecordObject(UnityEngine.Object objectToUndo);
+        public void RegisterCreatedObject(UnityEngine.Object objectToUndo);
+        public void SetTransformParent(UnityEngine.Transform transform, UnityEngine.Transform newParent);
+    }
+
+    public static class UnityObjectUtils
+    {
+        public static T ConvertUnityObjectToType<T>(UnityEngine.Object objectIn) where T : class;
+        public static void Destroy(UnityEngine.Object obj, bool withUndo = false);
+        public static void RemoveDestroyedKeys<TKey, TValue>(System.Collections.Generic.Dictionary<TKey, TValue> dictionary) where TKey : UnityEngine.Object;
+        public static void RemoveDestroyedObjects<T>(System.Collections.Generic.List<T> list) where T : UnityEngine.Object;
+    }
+
+    public static class Vector2Extensions
+    {
+        public static UnityEngine.Vector2 Abs(this UnityEngine.Vector2 vector);
+        public static UnityEngine.Vector2 Inverse(this UnityEngine.Vector2 vector);
+        public static float MaxComponent(this UnityEngine.Vector2 vector);
+        public static float MinComponent(this UnityEngine.Vector2 vector);
+    }
+
+    public class Vector2UnityEvent : UnityEngine.Events.UnityEvent<UnityEngine.Vector2>
+    {
+        public Vector2UnityEvent() {}
+    }
+
+    public static class Vector3Extensions
+    {
+        public static UnityEngine.Vector3 Abs(this UnityEngine.Vector3 vector);
+        public static UnityEngine.Vector3 Divide(this UnityEngine.Vector3 value, UnityEngine.Vector3 scale);
+        public static UnityEngine.Vector3 Inverse(this UnityEngine.Vector3 vector);
+        public static float MaxComponent(this UnityEngine.Vector3 vector);
+        public static float MinComponent(this UnityEngine.Vector3 vector);
+        public static UnityEngine.Vector3 Multiply(this UnityEngine.Vector3 value, UnityEngine.Vector3 scale);
+        public static UnityEngine.Vector3 SafeDivide(this UnityEngine.Vector3 value, UnityEngine.Vector3 scale);
+    }
+
+    public class Vector3UnityEvent : UnityEngine.Events.UnityEvent<UnityEngine.Vector3>
+    {
+        public Vector3UnityEvent() {}
+    }
+
+    public class Vector4UnityEvent : UnityEngine.Events.UnityEvent<UnityEngine.Vector4>
+    {
+        public Vector4UnityEvent() {}
+    }
+
+    public static class XRLoggingUtils
+    {
+        public static void Log(string message, UnityEngine.Object context = default(UnityEngine.Object));
+        public static void LogError(string message, UnityEngine.Object context = default(UnityEngine.Object));
+        public static void LogException(System.Exception exception, UnityEngine.Object context = default(UnityEngine.Object));
+        public static void LogWarning(string message, UnityEngine.Object context = default(UnityEngine.Object));
+    }
+
+    [UnityEngine.AddComponentMenu(@"XR/XR Origin")] [UnityEngine.DisallowMultipleComponent] [UnityEngine.HelpURL(@"https://docs.unity3d.com/Packages/com.unity.xr.core-utils@2.0/api/Unity.XR.CoreUtils.XROrigin.html")] public class XROrigin : UnityEngine.MonoBehaviour
+    {
+        public event System.Action<ARTrackablesParentTransformChangedEventArgs> TrackablesParentTransformChanged;
+        public UnityEngine.Camera Camera { get; set; }
+        public UnityEngine.GameObject CameraFloorOffsetObject { get; set; }
+        public float CameraInOriginSpaceHeight { get; }
+        public UnityEngine.Vector3 CameraInOriginSpacePos { get; }
+        public float CameraYOffset { get; set; }
+        public UnityEngine.XR.TrackingOriginModeFlags CurrentTrackingOriginMode { get; }
+        public UnityEngine.GameObject Origin { get; set; }
+        public UnityEngine.Vector3 OriginInCameraSpacePos { get; }
+        public XROrigin.TrackingOriginMode RequestedTrackingOriginMode { get; set; }
+        public UnityEngine.Transform TrackablesParent { get; }
+        public XROrigin() {}
+        protected void Awake();
+        public bool MatchOriginUp(UnityEngine.Vector3 destinationUp);
+        public bool MatchOriginUpCameraForward(UnityEngine.Vector3 destinationUp, UnityEngine.Vector3 destinationForward);
+        public bool MatchOriginUpOriginForward(UnityEngine.Vector3 destinationUp, UnityEngine.Vector3 destinationForward);
+        public bool MoveCameraToWorldLocation(UnityEngine.Vector3 desiredWorldLocation);
+        protected void OnDestroy();
+        protected void OnDisable();
+        protected void OnEnable();
+        protected void OnValidate();
+        public bool RotateAroundCameraPosition(UnityEngine.Vector3 vector, float angleDegrees);
+        public bool RotateAroundCameraUsingOriginUp(float angleDegrees);
+        protected void Start();
+        public enum TrackingOriginMode
+        {
+            NotSpecified = 0,
+            Device = 1,
+            Floor = 2,
+            Unbounded = 3,
+        }
+    }
+}
+
+namespace Unity.XR.CoreUtils.Bindings
+{
+    public class BindingsGroup
+    {
+        public BindingsGroup() {}
+        public void AddBinding(IEventBinding binding);
+        public void Bind();
+        public void Clear();
+        public void ClearBinding(IEventBinding binding);
+        public void Unbind();
+    }
+
+    public struct EventBinding : IEventBinding
+    {
+        public System.Action BindAction { get; set; }
+        public bool IsBound { get; }
+        public System.Action UnbindAction { get; set; }
+        public EventBinding(System.Action bindAction, System.Action unBindAction) {}
+        public void Bind();
+        public void ClearBinding();
+        public void Unbind();
+    }
+
+    public interface IEventBinding
+    {
+        public bool IsBound { get; }
+        public void Bind();
+        public void ClearBinding();
+        public void Unbind();
+    }
+}
+
+namespace Unity.XR.CoreUtils.Bindings.Variables
+{
+    public class BindableEnum<T> : Unity.XR.CoreUtils.Bindings.Variables.BindableVariableBase<T> where T : struct, System.IConvertible, new()
+    {
+        public BindableEnum(T initialValue = default(T), bool checkEquality = true, System.Func<T, T, bool> equalityMethod = default(System.Func<T, T, bool>), bool startInitialized = false) {}
+        public override bool ValueEquals(T other);
+    }
+
+    public class BindableVariable<T> : Unity.XR.CoreUtils.Bindings.Variables.BindableVariableBase<T> where T : System.IEquatable<T>
+    {
+        public BindableVariable(T initialValue = default(T), bool checkEquality = true, System.Func<T, T, bool> equalityMethod = default(System.Func<T, T, bool>), bool startInitialized = false) {}
+        public override bool ValueEquals(T other);
+    }
+
+    public class BindableVariableAlloc<T> : Unity.XR.CoreUtils.Bindings.Variables.BindableVariableBase<T>
+    {
+        public BindableVariableAlloc(T initialValue = default(T), bool checkEquality = true, System.Func<T, T, bool> equalityMethod = default(System.Func<T, T, bool>), bool startInitialized = false) {}
+    }
+
+    public abstract class BindableVariableBase<T> : Unity.XR.CoreUtils.Bindings.Variables.IReadOnlyBindableVariable<T>
+    {
+        public int BindingCount { get; }
+        public T Value { get; set; }
+        protected BindableVariableBase(T initialValue = default(T), bool checkEquality = true, System.Func<T, T, bool> equalityMethod = default(System.Func<T, T, bool>), bool startInitialized = false) {}
+        public void BroadcastValue();
+        public bool SetValueWithoutNotify(T value);
+        public IEventBinding Subscribe(System.Action<T> callback);
+        public IEventBinding SubscribeAndUpdate(System.Action<T> callback);
+        public System.Threading.Tasks.Task<T> Task(System.Func<T, bool> awaitPredicate, System.Threading.CancellationToken token = default(System.Threading.CancellationToken));
+        public System.Threading.Tasks.Task<T> Task(T awaitState, System.Threading.CancellationToken token = default(System.Threading.CancellationToken));
+        public void Unsubscribe(System.Action<T> callback);
+        public virtual bool ValueEquals(T other);
+    }
+
+    public interface IReadOnlyBindableVariable<T>
+    {
+        public int BindingCount { get; }
+        public T Value { get; }
+        public IEventBinding Subscribe(System.Action<T> callback);
+        public IEventBinding SubscribeAndUpdate(System.Action<T> callback);
+        public System.Threading.Tasks.Task<T> Task(System.Func<T, bool> awaitPredicate, System.Threading.CancellationToken token = default(System.Threading.CancellationToken));
+        public System.Threading.Tasks.Task<T> Task(T awaitState, System.Threading.CancellationToken token = default(System.Threading.CancellationToken));
+        public void Unsubscribe(System.Action<T> callback);
+        public bool ValueEquals(T other);
+    }
+}
+
+namespace Unity.XR.CoreUtils.Capabilities
+{
+    public sealed class CapabilityDictionary : Unity.XR.CoreUtils.Collections.SerializableDictionary<string, bool>
+    {
+        public CapabilityDictionary() {}
+        public void ForceSerialize();
+        public override void OnBeforeSerialize();
+    }
+
+    public abstract class CapabilityProfile : UnityEngine.ScriptableObject
+    {
+        public static event System.Action<CapabilityProfile> CapabilityChanged;
+        protected CapabilityProfile() {}
+        public void ReportCapabilityChanged();
+    }
+
+    [System.AttributeUsage(System.AttributeTargets.Field)] public sealed class CustomCapabilityKeyAttribute : System.Attribute
+    {
+        public readonly int Order;
+        public CustomCapabilityKeyAttribute(int order = 1000) {}
+    }
+
+    public interface ICapabilityModifier
+    {
+        public bool TryGetCapabilityValue(string capabilityKey, out bool capabilityValue);
+    }
+
+    public static class StandardCapabilityKeys
+    {
+        public const string ControllersInput = @"Controllers Input";
+        public const string EyeGazeInput = @"Eye Gaze Input";
+        public const string FaceTracking = @"Face Tracking";
+        public const string HandsInput = @"Hands Input";
+        public const string WorldDataInput = @"World Data Input";
+    }
+}
+
+namespace Unity.XR.CoreUtils.Collections
+{
+    public class HashSetList<T> : System.Collections.Generic.ICollection<T>, System.Collections.Generic.IEnumerable<T>, System.Collections.Generic.IReadOnlyCollection<T>, System.Collections.Generic.ISet<T>, System.Collections.IEnumerable, System.Runtime.Serialization.IDeserializationCallback, System.Runtime.Serialization.ISerializable
+    {
+        public int Count { get; }
+        public T this[int index] { get; }
+        public HashSetList(int capacity = 0) {}
+        public bool Add(T item);
+        public System.Collections.Generic.IReadOnlyList<T> AsList();
+        public void Clear();
+        public bool Contains(T item);
+        public void CopyTo(T[] array, int arrayIndex);
+        public void ExceptWith(System.Collections.Generic.IEnumerable<T> other);
+        public System.Collections.Generic.List<T>.Enumerator GetEnumerator();
+        public void GetObjectData(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context);
+        public void IntersectWith(System.Collections.Generic.IEnumerable<T> other);
+        public bool IsProperSubsetOf(System.Collections.Generic.IEnumerable<T> other);
+        public bool IsProperSupersetOf(System.Collections.Generic.IEnumerable<T> other);
+        public bool IsSubsetOf(System.Collections.Generic.IEnumerable<T> other);
+        public bool IsSupersetOf(System.Collections.Generic.IEnumerable<T> other);
+        public void OnDeserialization(object sender);
+        public bool Overlaps(System.Collections.Generic.IEnumerable<T> other);
+        public bool Remove(T item);
+        public bool SetEquals(System.Collections.Generic.IEnumerable<T> other);
+        public void SymmetricExceptWith(System.Collections.Generic.IEnumerable<T> other);
+        public void UnionWith(System.Collections.Generic.IEnumerable<T> other);
+    }
+
+    public interface IReadOnlySet<T> : System.Collections.Generic.IEnumerable<T>, System.Collections.Generic.IReadOnlyCollection<T>, System.Collections.IEnumerable
+    {
+        public bool Contains(T element);
+    }
+
+    public class ReadOnlyHashSet<T> : System.Collections.Generic.IEnumerable<T>, System.Collections.Generic.IReadOnlyCollection<T>, System.Collections.IEnumerable, System.IEquatable<Unity.XR.CoreUtils.Collections.ReadOnlyHashSet<T>>, Unity.XR.CoreUtils.Collections.IReadOnlySet<T>
+    {
+        public int Count { get; }
+        public ReadOnlyHashSet(System.Collections.Generic.HashSet<T> set) {}
+        public bool Contains(T element);
+        public void CopyTo(System.Collections.Generic.List<T> list);
+        public void CopyTo(T[] array);
+        public static Unity.XR.CoreUtils.Collections.ReadOnlyHashSet<T> Empty();
+        public override bool Equals(object obj);
+        public bool Equals(Unity.XR.CoreUtils.Collections.ReadOnlyHashSet<T> other);
+        public System.Collections.Generic.HashSet<T>.Enumerator GetEnumerator();
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
+    public static class ReadOnlyHashSetExtensions
+    {
+        public static void CopyTo<T>(this Unity.XR.CoreUtils.Collections.ReadOnlyHashSet<T> set, Unity.Collections.NativeArray<T> array) where T : struct, new();
+    }
+
+    public class ReadOnlyList<T> : System.Collections.Generic.IEnumerable<T>, System.Collections.Generic.IReadOnlyCollection<T>, System.Collections.Generic.IReadOnlyList<T>, System.Collections.IEnumerable, System.IEquatable<Unity.XR.CoreUtils.Collections.ReadOnlyList<T>>
+    {
+        public int Count { get; }
+        public T this[int index] { get; }
+        public ReadOnlyList(System.Collections.Generic.List<T> list) {}
+        public static Unity.XR.CoreUtils.Collections.ReadOnlyList<T> Empty();
+        public override bool Equals(object obj);
+        public bool Equals(Unity.XR.CoreUtils.Collections.ReadOnlyList<T> other);
+        public System.Collections.Generic.List<T>.Enumerator GetEnumerator();
+        public override int GetHashCode();
+        public static bool operator ==(Unity.XR.CoreUtils.Collections.ReadOnlyList<T> lhs, Unity.XR.CoreUtils.Collections.ReadOnlyList<T> rhs);
+        public static bool operator !=(Unity.XR.CoreUtils.Collections.ReadOnlyList<T> lhs, Unity.XR.CoreUtils.Collections.ReadOnlyList<T> rhs);
+        public override string ToString();
+    }
+
+    public struct ReadOnlyListSpan<T> : System.Collections.Generic.IEnumerable<T>, System.Collections.Generic.IReadOnlyCollection<T>, System.Collections.Generic.IReadOnlyList<T>, System.Collections.IEnumerable, System.IEquatable<Unity.XR.CoreUtils.Collections.ReadOnlyListSpan<T>>
+    {
+        public int Count { get; }
+        public T this[int index] { get; }
+        public ReadOnlyListSpan(System.Collections.Generic.IReadOnlyList<T> list) {}
+        public ReadOnlyListSpan(System.Collections.Generic.IReadOnlyList<T> list, int start, int length) {}
+        public static Unity.XR.CoreUtils.Collections.ReadOnlyListSpan<T> Empty();
+        public override bool Equals(object obj);
+        public bool Equals(Unity.XR.CoreUtils.Collections.ReadOnlyListSpan<T> other);
+        public Enumerator GetEnumerator();
+        public override int GetHashCode();
+        public static bool operator ==(Unity.XR.CoreUtils.Collections.ReadOnlyListSpan<T> lhs, Unity.XR.CoreUtils.Collections.ReadOnlyListSpan<T> rhs);
+        public static bool operator !=(Unity.XR.CoreUtils.Collections.ReadOnlyListSpan<T> lhs, Unity.XR.CoreUtils.Collections.ReadOnlyListSpan<T> rhs);
+        public Unity.XR.CoreUtils.Collections.ReadOnlyListSpan<T> Slice(int start, int length);
+        public override string ToString();
+        public struct Enumerator : System.Collections.Generic.IEnumerator<T>, System.Collections.IEnumerator, System.IDisposable, System.IEquatable<Unity.XR.CoreUtils.Collections.ReadOnlyListSpan<T>.Enumerator>
+        {
+            public T Current { get; }
+            public int end { get; }
+            public int start { get; }
+            public override bool Equals(object obj);
+            public bool Equals(Unity.XR.CoreUtils.Collections.ReadOnlyListSpan<T>.Enumerator other);
+            public override int GetHashCode();
+            public bool MoveNext();
+            public void Reset();
+        }
+    }
+
+    public struct ReadOnlyStructSpan<T> : System.Collections.Generic.IEnumerable<T>, System.Collections.Generic.IReadOnlyCollection<T>, System.Collections.Generic.IReadOnlyList<T>, System.Collections.IEnumerable, System.IEquatable<Unity.XR.CoreUtils.Collections.ReadOnlyStructSpan<T>> where T : struct, new()
+    {
+        public int Count { get; }
+        public int End { get; }
+        public T this[int index] { get; }
+        public int Start { get; }
+        public ReadOnlyStructSpan(System.Collections.Generic.IReadOnlyList<T> list) {}
+        public ReadOnlyStructSpan(Unity.Collections.NativeArray<T> nativeArray) {}
+        public ReadOnlyStructSpan(System.Collections.Generic.IReadOnlyList<T> list, int start, int length) {}
+        public ReadOnlyStructSpan(Unity.Collections.NativeArray<T> nativeArray, int start, int length) {}
+        public static Unity.XR.CoreUtils.Collections.ReadOnlyStructSpan<T> Empty();
+        public override bool Equals(object obj);
+        public bool Equals(Unity.XR.CoreUtils.Collections.ReadOnlyStructSpan<T> other);
+        public Enumerator GetEnumerator();
+        public override int GetHashCode();
+        public static bool operator ==(Unity.XR.CoreUtils.Collections.ReadOnlyStructSpan<T> lhs, Unity.XR.CoreUtils.Collections.ReadOnlyStructSpan<T> rhs);
+        public static bool operator !=(Unity.XR.CoreUtils.Collections.ReadOnlyStructSpan<T> lhs, Unity.XR.CoreUtils.Collections.ReadOnlyStructSpan<T> rhs);
+        public Unity.XR.CoreUtils.Collections.ReadOnlyStructSpan<T> Slice(int start, int length);
+        public override string ToString();
+        public struct Enumerator : System.Collections.Generic.IEnumerator<T>, System.Collections.IEnumerator, System.IDisposable
+        {
+            public T Current { get; }
+            public bool MoveNext();
+            public void Reset();
+        }
+    }
+
+    public class SerializableDictionary<TKey, TValue> : System.Collections.Generic.Dictionary<TKey, TValue>, UnityEngine.ISerializationCallbackReceiver
+    {
+        public System.Collections.Generic.List<Item> SerializedItems { get; }
+        public SerializableDictionary() {}
+        public SerializableDictionary(System.Collections.Generic.IDictionary<TKey, TValue> input) {}
+        public virtual void OnAfterDeserialize();
+        public virtual void OnBeforeSerialize();
+        public struct Item
+        {
+            public TKey Key;
+            public TValue Value;
+        }
+    }
+}
+
+namespace Unity.XR.CoreUtils.Datums
+{
+    [UnityEngine.CreateAssetMenu(fileName = @"AnimationCurveDatum", menuName = @"XR/Value Datums/AnimationCurve Datum", order = 0)] public class AnimationCurveDatum : Unity.XR.CoreUtils.Datums.Datum<UnityEngine.AnimationCurve>
+    {
+        public AnimationCurveDatum() {}
+    }
+
+    public class AnimationCurveDatumProperty : Unity.XR.CoreUtils.Datums.DatumProperty<UnityEngine.AnimationCurve, AnimationCurveDatum>
+    {
+        public AnimationCurveDatumProperty(AnimationCurveDatum datum) {}
+        public AnimationCurveDatumProperty(UnityEngine.AnimationCurve value) {}
+    }
+
+    public abstract class Datum<T> : UnityEngine.ScriptableObject
+    {
+        public Unity.XR.CoreUtils.Bindings.Variables.IReadOnlyBindableVariable<T> BindableVariableReference { get; }
+        public string Comments { get; set; }
+        public bool ReadOnly { get; set; }
+        public T Value { get; set; }
+        protected Datum() {}
+        protected void OnEnable();
+    }
+
+    public abstract class DatumProperty<TValue, TDatum> where TDatum : Unity.XR.CoreUtils.Datums.Datum<TValue>
+    {
+        protected TValue ConstantValue { get; }
+        protected Unity.XR.CoreUtils.Datums.Datum<TValue> Datum { get; }
+        public TValue Value { get; set; }
+        protected DatumProperty() {}
+        protected DatumProperty(TDatum datum) {}
+        protected DatumProperty(TValue value) {}
+        public static TValue op_Implicit(Unity.XR.CoreUtils.Datums.DatumProperty<TValue, TDatum> datumProperty);
+    }
+
+    [UnityEngine.CreateAssetMenu(fileName = @"FloatDatum", menuName = @"XR/Value Datums/Float Datum", order = 0)] public class FloatDatum : Unity.XR.CoreUtils.Datums.Datum<float>
+    {
+        public FloatDatum() {}
+    }
+
+    public class FloatDatumProperty : Unity.XR.CoreUtils.Datums.DatumProperty<float, FloatDatum>
+    {
+        public FloatDatumProperty(float value) {}
+        public FloatDatumProperty(FloatDatum datum) {}
+    }
+
+    [UnityEngine.CreateAssetMenu(fileName = @"IntDatum", menuName = @"XR/Value Datums/Int Datum", order = 0)] public class IntDatum : Unity.XR.CoreUtils.Datums.Datum<int>
+    {
+        public IntDatum() {}
+        public void SetValueRounded(float value);
+    }
+
+    public class IntDatumProperty : Unity.XR.CoreUtils.Datums.DatumProperty<int, IntDatum>
+    {
+        public IntDatumProperty(int value) {}
+        public IntDatumProperty(IntDatum datum) {}
+    }
+
+    [UnityEngine.CreateAssetMenu(fileName = @"StringDatum", menuName = @"XR/Value Datums/String Datum", order = 0)] public class StringDatum : Unity.XR.CoreUtils.Datums.Datum<string>
+    {
+        public StringDatum() {}
+    }
+
+    public class StringDatumProperty : Unity.XR.CoreUtils.Datums.DatumProperty<string, StringDatum>
+    {
+        public StringDatumProperty(string value) {}
+        public StringDatumProperty(StringDatum datum) {}
+    }
+}
+
+namespace Unity.XR.CoreUtils.GUI
+{
+    public sealed class EnumDisplayAttribute : UnityEngine.PropertyAttribute
+    {
+        public string[] Names;
+        public int[] Values;
+        public EnumDisplayAttribute(params object[] enumValues) {}
+    }
+
+    public sealed class FlagsPropertyAttribute : UnityEngine.PropertyAttribute
+    {
+        public FlagsPropertyAttribute() {}
+    }
+
+    public static class ScreenGUIUtils
+    {
+        public static float PointHeight { get; }
+        public static float PointWidth { get; }
+    }
+}
