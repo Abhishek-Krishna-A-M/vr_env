@@ -111,6 +111,17 @@ Validation checks missing scripts, missing prefabs, the tracked camera, Cardboar
 VR_SETUP_VALIDATION_PASSED
 ```
 
+To verify every furniture and food spawn path (and automatically delete the test objects), run:
+
+```bash
+"$UNITY_CLI" run . -- \
+  -executeMethod CardboardProjectSetup.ValidateSpawning \
+  -nographics \
+  -logFile ./Logs/spawn-validate.log
+```
+
+Success prints `VR_SPAWN_VALIDATION_PASSED`. For student instructions on duplicating and editing scenes, adding environment geometry, and wiring new spawn buttons, see [Class guide: edit scenes and create your own VR environment](CLASS_SCENE_EDITING.md).
+
 ### Build the APK
 
 ```bash

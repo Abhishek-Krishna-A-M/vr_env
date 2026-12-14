@@ -20,6 +20,12 @@ public class Floor : GazeableObject
 
         else if(Player.instance.activeMode == InputMode.FURNITURE)
         {
+            if (Player.instance.activeFurniturePrefab == null)
+            {
+                Debug.LogWarning("Select a furniture button before placing furniture.");
+                return;
+            }
+
             // Create the piece of furniture
             GameObject placedFurniture = GameObject.Instantiate(Player.instance.activeFurniturePrefab) as GameObject;
 

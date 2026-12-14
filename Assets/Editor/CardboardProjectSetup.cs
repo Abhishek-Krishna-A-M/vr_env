@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -75,6 +76,126 @@ public static class CardboardProjectSetup
         }
 
         Debug.Log("VR_SETUP_VALIDATION_PASSED");
+    }
+
+    public static void ValidateSpawning()
+    {
+        Scene scene = EditorSceneManager.OpenScene(MainScenePath, OpenSceneMode.Single);
+        Player player = UnityEngine.Object.FindObjectsOfType<Player>(true).FirstOrDefault();
+        if (player == null || player.floor == null || player.floor.GetComponent<Floor>() == null)
+        {
+            throw new Exception("MyRoom needs a Player with a Floor component on its assigned floor.");
+        }
+
+        FurnitureButton[] furnitureButtons = UnityEngine.Object.FindObjectsOfType<FurnitureButton>(true);
+        FoodButton[] foodButtons = UnityEngine.Object.FindObjectsOfType<FoodButton>(true);
+        if (furnitureButtons.Length == 0 || foodButtons.Length == 0)
+        {
+            throw new Exception("MyRoom is missing furniture or food buttons.");
+        }
+
+        if (furnitureButtons.Any(button => button.prefab == null) ||
+            foodButtons.Any(button => button.prefab == null))
+        {
+            throw new Exception("Every furniture and food button must have a prefab assigned.");
+        }
+
+        if (player.tablePrefabObject == null)
+        {
+            throw new Exception("Player has no default table prefab assigned.");
+        }
+
+        Floor floor = player.floor.GetComponent<Floor>();
+        Collider floorCollider = floor.GetComponent<Collider>();
+        Table table = UnityEngine.Object.FindObjectsOfType<Table>(true)
+            .FirstOrDefault(candidate => candidate.GetComponent<Collider>() != null);
+        if (floorCollider == null || table == null)
+        {
+            throw new Exception("Furniture spawning needs a floor collider; food spawning needs a table collider.");
+        }
+
+        RaycastHit floorHit = RaycastDown(floorCollider);
+        RaycastHit tableHit = RaycastDown(table.GetComponent<Collider>());
+        Player previousInstance = Player.instance;
+        InputMode previousMode = player.activeMode;
+        UnityEngine.Object previousFurniturePrefab = player.activeFurniturePrefab;
+        FurnitureType previousFurnitureType = player.activeFurnitureType;
+        UnityEngine.Object previousFoodPrefab = player.activeFoodPrefab;
+        FoodType previousFoodType = player.activeFoodType;
+
+        try
+        {
+            Player.instance = player;
+
+            foreach (FurnitureButton button in furnitureButtons)
+            {
+                player.activeMode = InputMode.FURNITURE;
+                player.activeFurniturePrefab = button.prefab;
+                player.activeFurnitureType = button.furnitureType;
+                player.activeFoodType = FoodType.None;
+                ValidateSingleSpawn(scene, button.prefab, () => floor.OnPress(floorHit));
+            }
+
+            foreach (FoodButton button in foodButtons)
+            {
+                player.activeMode = InputMode.FOOD;
+                player.activeFoodPrefab = button.prefab;
+                player.activeFoodType = button.foodType;
+                player.activeFurnitureType = FurnitureType.None;
+                ValidateSingleSpawn(scene, button.prefab, () => table.OnPress(tableHit));
+            }
+        }
+        finally
+        {
+            Player.instance = previousInstance;
+            player.activeMode = previousMode;
+            player.activeFurniturePrefab = previousFurniturePrefab;
+            player.activeFurnitureType = previousFurnitureType;
+            player.activeFoodPrefab = previousFoodPrefab;
+            player.activeFoodType = previousFoodType;
+        }
+
+        Debug.Log($"VR_SPAWN_VALIDATION_PASSED: {furnitureButtons.Length} furniture and {foodButtons.Length} food prefabs");
+    }
+
+    private static RaycastHit RaycastDown(Collider target)
+    {
+        Physics.SyncTransforms();
+        Bounds bounds = target.bounds;
+        Ray ray = new Ray(bounds.center + Vector3.up * (bounds.extents.y + 2.0f), Vector3.down);
+        if (!target.Raycast(ray, out RaycastHit hit, bounds.extents.y * 2.0f + 4.0f))
+        {
+            throw new Exception($"Could not raycast onto {target.name} for the spawning test.");
+        }
+
+        return hit;
+    }
+
+    private static void ValidateSingleSpawn(Scene scene, UnityEngine.Object prefab, Action spawn)
+    {
+        HashSet<GameObject> existing = new HashSet<GameObject>(scene.GetRootGameObjects());
+
+        try
+        {
+            spawn();
+            GameObject[] created = scene.GetRootGameObjects()
+                .Where(gameObject => !existing.Contains(gameObject))
+                .ToArray();
+
+            if (created.Length != 1 || !created[0].name.StartsWith(prefab.name))
+            {
+                throw new Exception(
+                    $"Spawning {prefab.name} created {created.Length} unexpected root objects.");
+            }
+        }
+        finally
+        {
+            foreach (GameObject created in scene.GetRootGameObjects()
+                .Where(gameObject => !existing.Contains(gameObject)))
+            {
+                UnityEngine.Object.DestroyImmediate(created);
+            }
+        }
     }
 
     public static void BuildAndroid()
@@ -237,6 +358,17 @@ public static class CardboardProjectSetup
         {
             player.activeMode = InputMode.WALK;
             EditorUtility.SetDirty(player);
+            changed = true;
+        }
+
+        if (player.floor == null)
+        {
+            throw new Exception("MyRoom Player has no floor reference assigned.");
+        }
+
+        if (player.floor.GetComponent<Floor>() == null)
+        {
+            player.floor.AddComponent<Floor>();
             changed = true;
         }
 

@@ -11,11 +11,21 @@ public class Table : GazeableObject
 
         if (Player.instance.activeMode == InputMode.FOOD)
         {
+            if (Player.instance.activeFoodPrefab == null)
+            {
+                Debug.LogWarning("Select a food button before placing food.");
+                return;
+            }
+
+            GameObject tablePrefab = Player.instance.tablePrefabObject as GameObject;
+            if (tablePrefab == null)
+            {
+                Debug.LogError("Player has no default table prefab assigned.", Player.instance);
+                return;
+            }
+
             // Create the piece of food
             GameObject placedFood = GameObject.Instantiate(Player.instance.activeFoodPrefab) as GameObject;
-
-            // Create the default table
-            GameObject tablePrefab = GameObject.Instantiate(Player.instance.tablePrefabObject) as GameObject;
 
             // Get the current table object
             GameObject table = hitInfo.collider.GetComponent<Table>().gameObject;

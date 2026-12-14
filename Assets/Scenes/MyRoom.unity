@@ -828,7 +828,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1634140529}
-  - {fileID: 880710787}
+  - {fileID: 922604954}
   - {fileID: 32485380}
   - {fileID: 1847538920}
   - {fileID: 735283469}
@@ -3152,11 +3152,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 865570584}
   m_CullTransparentMesh: 0
---- !u!4 &880710787 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 9223372036854775806, guid: d638298e697ca4e9b91853efadd0e6da, type: 3}
-  m_PrefabInstance: {fileID: 922604953}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &918528017
 GameObject:
   m_ObjectHideFlags: 0
@@ -3287,6 +3282,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d638298e697ca4e9b91853efadd0e6da, type: 3}
+--- !u!4 &922604954 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4000010886689084, guid: d638298e697ca4e9b91853efadd0e6da, type: 3}
+  m_PrefabInstance: {fileID: 922604953}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &928286139
 GameObject:
   m_ObjectHideFlags: 0
@@ -5964,6 +5964,7 @@ GameObject:
   - component: {fileID: 1554390829}
   - component: {fileID: 1554390828}
   - component: {fileID: 1554390827}
+  - component: {fileID: 1554390830}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -6064,6 +6065,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1554390824}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1554390830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1554390824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3531e1e714a97f361a1be8172ae76d2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Floor
+  isTransformable: 0
 --- !u!1 &1567864223
 GameObject:
   m_ObjectHideFlags: 0
