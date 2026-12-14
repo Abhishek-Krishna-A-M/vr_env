@@ -22,7 +22,7 @@ public class Player : MonoBehaviour
     // Singleton design pattern
     public static Player instance;
 
-    public InputMode activeMode = InputMode.NONE;
+    public InputMode activeMode = InputMode.WALK;
 
     [SerializeField]
     private float playerSpeed = 3.0f;
@@ -68,7 +68,7 @@ public class Player : MonoBehaviour
 
     public void TryWalk()
     {
-        if (Input.GetMouseButton(0) && activeMode == InputMode.WALK)
+        if (CardboardInput.TriggerHeld && activeMode == InputMode.WALK)
         {
             Vector3 forward = Camera.main.transform.forward;
           
@@ -93,7 +93,7 @@ public class Player : MonoBehaviour
 
     public void TryFly()
     {
-        if (Input.GetMouseButton(0) && activeMode == InputMode.FLY)
+        if (CardboardInput.TriggerHeld && activeMode == InputMode.FLY)
         {
             Vector3 forward = Camera.main.transform.forward;
 

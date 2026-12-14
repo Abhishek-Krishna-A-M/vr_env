@@ -1,5 +1,7 @@
 # VR-Unity-MyFirstRoom
 
+> **Unity 6 / Cardboard XR:** See [Run and build MyRoom with Unity 6 and Cardboard XR](docs/UNITY6_CARDBOARD.md) for Editor controls, CLI setup, APK builds, debug signing, Android installation, and troubleshooting.
+
 My Room – A Demo Virtual Reality (VR) App – Google Cardboard – Gaze Selection System – Interactive UI, Locomotion, User Interactions, and more 
 
 --------------

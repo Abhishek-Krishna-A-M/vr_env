@@ -117,21 +117,21 @@ public class GazeSystem : MonoBehaviour
 
     private void CheckForInput(RaycastHit hit)
     {
-        // check for down for the VR cardboard button press
-        if (Input.GetMouseButtonDown(0) && currentGazeObject != null)
+        // Check the Cardboard viewer trigger, mouse, or touch.
+        if (CardboardInput.TriggerDown && currentGazeObject != null)
         {
             currentSelectedObject = currentGazeObject;
             currentSelectedObject.OnPress(hit);
         }
 
         // check for hold
-        else if(Input.GetMouseButton(0) && currentSelectedObject != null)
+        else if(CardboardInput.TriggerHeld && currentSelectedObject != null)
         {
             currentSelectedObject.OnHold(hit);
         }
 
         // check for release
-        else if(Input.GetMouseButtonUp(0) && currentSelectedObject != null)
+        else if(CardboardInput.TriggerUp && currentSelectedObject != null)
         {
             currentSelectedObject.OnRelease(hit);
             currentSelectedObject = null;

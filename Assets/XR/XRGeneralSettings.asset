@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d236b7d11115f2143951f1e14045df39, type: 3}
   m_Name: Metro Settings
   m_EditorClassIdentifier: 
-  m_LoaderManagerInstance: {fileID: -3161407185883021329}
+  m_Manager: {fileID: -3161407185883021329}
   m_InitManagerOnStart: 0
 --- !u!114 &-7652925618439010183
 MonoBehaviour:
@@ -42,7 +42,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d236b7d11115f2143951f1e14045df39, type: 3}
   m_Name: WebGL Settings
   m_EditorClassIdentifier: 
-  m_LoaderManagerInstance: {fileID: 1998282024147975846}
+  m_Manager: {fileID: 1998282024147975846}
   m_InitManagerOnStart: 1
 --- !u!114 &-3161407185883021329
 MonoBehaviour:
@@ -72,8 +72,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d236b7d11115f2143951f1e14045df39, type: 3}
   m_Name: Android Settings
   m_EditorClassIdentifier: 
-  m_LoaderManagerInstance: {fileID: 7464598502891401645}
-  m_InitManagerOnStart: 0
+  m_Manager: {fileID: 7464598502891401645}
+  m_InitManagerOnStart: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86,12 +86,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2dc886499c26824283350fa532d087d, type: 3}
   m_Name: XRGeneralSettings
   m_EditorClassIdentifier: 
-  Keys: 07000000010000000e0000000d000000
-  Values:
-  - {fileID: -430640863543760076}
-  - {fileID: 4377866274391106657}
-  - {fileID: -8350162588794039764}
-  - {fileID: -5553911175199004018}
+  Keys: 
+  Values: []
+  m_SettingsPerBuildTarget:
+  - buildTarget: 7
+    settings: {fileID: -430640863543760076}
+  - buildTarget: 1
+    settings: {fileID: 4377866274391106657}
+  - buildTarget: 14
+    settings: {fileID: -8350162588794039764}
+  - buildTarget: 13
+    settings: {fileID: -5553911175199004018}
 --- !u!114 &1998282024147975846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120,7 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d236b7d11115f2143951f1e14045df39, type: 3}
   m_Name: Standalone Settings
   m_EditorClassIdentifier: 
-  m_LoaderManagerInstance: {fileID: -7652925618439010183}
+  m_Manager: {fileID: -7652925618439010183}
   m_InitManagerOnStart: 0
 --- !u!114 &7464598502891401645
 MonoBehaviour:
@@ -135,6 +140,7 @@ MonoBehaviour:
   m_Name: Android Providers
   m_EditorClassIdentifier: 
   m_RequiresSettingsUpdate: 1
-  m_AutomaticLoading: 0
-  m_AutomaticRunning: 0
-  m_Loaders: []
+  m_AutomaticLoading: 1
+  m_AutomaticRunning: 1
+  m_Loaders:
+  - {fileID: 11400000, guid: 2ee53fc6645902982b93922d6d107533, type: 2}
