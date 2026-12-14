@@ -137,7 +137,7 @@ Do not put ordinary interactive objects on the Ignore Raycast layer (`2`). The e
 For `MyRoom`, CLI validation is available:
 
 ```bash
-/home/ak/.local/bin/unity run . -- \
+$UNITY_CLI run . -- \
   -executeMethod CardboardProjectSetup.Validate \
   -nographics \
   -logFile ./Logs/scene-validate.log
@@ -146,7 +146,7 @@ For `MyRoom`, CLI validation is available:
 To test all six furniture/food spawn paths and automatically remove the spawned test objects:
 
 ```bash
-/home/ak/.local/bin/unity run . -- \
+$UNITY_CLI run . -- \
   -executeMethod CardboardProjectSetup.ValidateSpawning \
   -nographics \
   -logFile ./Logs/spawn-validate.log

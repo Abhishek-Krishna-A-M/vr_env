@@ -19,14 +19,14 @@ This project has been migrated from the retired Google VR SDK to **Google Cardbo
 On this machine, the tools are installed at:
 
 ```text
-Unity CLI:       /home/ak/.local/bin/unity
-Unity Editor:    /home/ak/Unity/Hub/Editor/6000.7.0f1/Editor/Unity
-OpenJDK 17:      /home/ak/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/AndroidPlayer/OpenJDK
-NDK r27c:        /home/ak/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK
-Android SDK:     /home/ak/Android/Sdk
+Unity CLI:       ~/.local/bin/unity
+Unity Editor:    $HOME/Unity/Hub/Editor/6000.7.0f1/Editor/Unity
+OpenJDK 17:      $HOME/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/AndroidPlayer/OpenJDK
+NDK r27c:        $HOME/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK
+Android SDK:     $HOME/Android/Sdk
 ```
 
-The Editor's default `AndroidPlayer/SDK` location is linked to `/home/ak/Android/Sdk`, so duplicate SDK installations are not needed.
+The Editor's default `AndroidPlayer/SDK` location is linked to `$HOME/Android/Sdk`, so duplicate SDK installations are not needed.
 
 ## 2. Open and run in the Unity Editor
 
@@ -75,7 +75,7 @@ Do not use the expired Google VR/Instant Preview menu options from old tutorials
 Set the environment on this machine:
 
 ```bash
-cd /home/ak/projects/VR-Unity-MyFirstRoom
+cd <your-project-directory>
 
 export UNITY_CLI="$HOME/.local/bin/unity"
 export JAVA_HOME="$HOME/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/AndroidPlayer/OpenJDK"
@@ -134,7 +134,7 @@ Success prints `VR_SPAWN_VALIDATION_PASSED`. For student instructions on duplica
 Success prints:
 
 ```text
-ANDROID_BUILD_SUCCEEDED: /home/ak/projects/VR-Unity-MyFirstRoom/Build/Android/MyRoom.apk
+ANDROID_BUILD_SUCCEEDED: Build/Android/MyRoom.apk
 ```
 
 Unity's output may be **unsigned**. Sign it as described below before installation. The Unity CLI manages `-quit` itself; do not add that flag to these `unity run` commands.
@@ -188,14 +188,14 @@ For a production release, create and protect a separate upload keystore and use 
 
    ```bash
    "$ANDROID_SDK_ROOT/platform-tools/adb" install -r \
-     /home/ak/projects/VR-Unity-MyFirstRoom/Build/Android/MyRoom-debug.apk
+     Build/Android/MyRoom-debug.apk
    ```
 
 The currently prepared test APK at `Build/Android/MyRoom.apk` is already debug-signed. To install that exact file:
 
 ```bash
-/home/ak/Android/Sdk/platform-tools/adb install -r \
-  /home/ak/projects/VR-Unity-MyFirstRoom/Build/Android/MyRoom.apk
+$ANDROID_SDK_ROOT/platform-tools/adb install -r \
+  Build/Android/MyRoom.apk
 ```
 
 On first launch, Cardboard may ask you to scan the viewer's QR code.
@@ -226,7 +226,7 @@ The retired Google VR SDK is intentionally not restored. Run the configure comma
 Unity 6000.7 cannot parse the output from the newer deprecated `sdkmanager` included in some `cmdline-tools/latest` installations. Keep **cmdline-tools 21.0** visible to Unity. On this machine:
 
 - `cmdline-tools/latest` points to `21.0`.
-- The incompatible newer tools were moved outside `Android/Sdk/cmdline-tools` and preserved in `/home/ak/.cache/unity-android-deps/cmdline-tools-latest-23.0-backup`.
+- The incompatible newer tools were moved outside `Android/Sdk/cmdline-tools` and preserved in `$HOME/.cache/unity-android-deps/cmdline-tools-latest-23.0-backup`.
 
 Do not keep another newer cmdline-tools directory inside the SDK while building with this Unity version.
 
